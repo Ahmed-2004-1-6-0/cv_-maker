@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>CV·FORGE — صانع السيرة الذاتية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ░░ Animated background ░░ -->
+<div class="bg-stage">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="grid-overlay"></div>
+</div>
+
+<!-- ░░ Toast notification ░░ -->
+<div id="toast" class="toast"></div>
+
+<div class="app">
+
+  <!-- ═══════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════ -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sid-head">
+      <div class="logo-row">
+        <div class="logo-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <polygon points="12,2 22,8 22,16 12,22 2,16 2,8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <polygon points="12,7 17,10 17,14 12,17 7,14 7,10" fill="currentColor" opacity="0.35"/>
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">CV<span class="accent-dot">·</span>FORGE</div>
+          <div class="logo-sub">صانع السيرة الذاتية</div>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span class="progress-label">اكتمال السيرة</span>
+          <span id="progress-pct" class="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+        <div id="progress-hint" class="progress-hint">أضف اسمك للبدء</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" onclick="sw('personal', this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>الشخصية</span>
+      </button>
+      <button class="tab" onclick="sw('exp', this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>الخبرات</span>
+      </button>
+      <button class="tab" onclick="sw('design', this)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        <span>التصميم</span>
+      </button>
+    </div>
+
+    <!-- ── Tab: Personal ── -->
+    <div id="tc-personal" class="tc active">
+
+      <div class="slbl">الصورة الشخصية</div>
+      <div class="photo-box" id="photo-box" onclick="document.getElementById('ph-inp').click()">
+        <span id="ph-ph" class="photo-hint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          اضغط لرفع صورة
+        </span>
+        <img id="ph-prev" style="display:none; width:100%; height:100%; object-fit:cover">
+      </div>
+      <input type="file" id="ph-inp" accept="image/*" style="display:none" onchange="handlePhoto(this)">
+
+      <div class="slbl">البيانات الأساسية</div>
+      <div class="fl"><label>الاسم كاملاً</label><input id="f-name" placeholder="محمد أحمد" oninput="render()"></div>
+      <div class="fl"><label>المسمى الوظيفي</label><input id="f-title" placeholder="AI Engineer | مطور ويب" oninput="render()"></div>
+
+      <div class="two">
+        <div class="fl"><label>الإيميل</label><input id="f-email" placeholder="email@gmail.com" oninput="render()"></div>
+        <div class="fl"><label>الهاتف</label><input id="f-phone" placeholder="010xxxxxxxx" oninput="render()"></div>
+      </div>
+      <div class="two">
+        <div class="fl"><label>الموقع</label><input id="f-loc" placeholder="القاهرة" oninput="render()"></div>
+        <div class="fl"><label>LinkedIn</label><input id="f-li" placeholder="linkedin.com/in/..." oninput="render()"></div>
+      </div>
+      <div class="two">
+        <div class="fl"><label>GitHub</label><input id="f-gh" placeholder="github.com/..." oninput="render()"></div>
+        <div class="fl"><label>موقع شخصي</label><input id="f-web" placeholder="mysite.com" oninput="render()"></div>
+      </div>
+      <div class="fl"><label>نبذة شخصية</label><textarea id="f-bio" placeholder="صف نفسك في 2-3 جمل مختصرة..." oninput="render()"></textarea></div>
+      <div class="fl"><label>المهارات (مفصولة بفاصلة)</label><input id="f-skills" placeholder="Python, ML, HTML, CSS, JS" oninput="render()"></div>
+
+      <div class="slbl">التعليم</div>
+      <div class="fl"><label>الدرجة العلمية</label><input id="f-eddeg" placeholder="بكالوريوس علوم حاسب" oninput="render()"></div>
+      <div class="two">
+        <div class="fl"><label>الجامعة</label><input id="f-edsc" placeholder="جامعة القاهرة" oninput="render()"></div>
+        <div class="fl"><label>السنة</label><input id="f-edyr" placeholder="2021–2025" oninput="render()"></div>
+      </div>
+
+      <!-- Reset button -->
+      <div style="margin-top:1.2rem">
+        <button class="reset-btn" onclick="resetAll()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          مسح الكل والبدء من جديد
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Tab: Experience ── -->
+    <div id="tc-exp" class="tc">
+      <div class="slbl">الخبرات العملية</div>
+      <div id="exp-list"></div>
+      <button class="add-btn" onclick="addExp()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        أضف خبرة
+      </button>
+
+      <div class="slbl">المشاريع</div>
+      <div id="proj-list"></div>
+      <button class="add-btn" onclick="addProj()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        أضف مشروع
+      </button>
+    </div>
+
+    <!-- ── Tab: Design ── -->
+    <div id="tc-design" class="tc">
+
+      <div class="slbl">القالب</div>
+      <div class="theme-grid">
+        <div class="tcard active" onclick="setTheme('classic', this)" title="كلاسيك">
+          <div class="tp" style="background:linear-gradient(135deg,#0d2a5e,#185FA5)"></div>
+          <span>كلاسيك</span>
+        </div>
+        <div class="tcard" onclick="setTheme('modern', this)" title="مودرن">
+          <div class="tp" style="background:linear-gradient(135deg,#f0f2f5,#e8eaed);border-bottom:3px solid #185FA5"></div>
+          <span>مودرن</span>
+        </div>
+        <div class="tcard" onclick="setTheme('sidebar', this)" title="سايدبار">
+          <div class="tp" style="background:linear-gradient(90deg,#534AB7 38%,#f0f0f0 38%)"></div>
+          <span>سايدبار</span>
+        </div>
+        <div class="tcard" onclick="setTheme('minimal', this)" title="مينيمال">
+          <div class="tp" style="background:#fff;border:0.5px solid #ddd;border-bottom:3px solid #444"></div>
+          <span>مينيمال</span>
+        </div>
+        <div class="tcard" onclick="setTheme('bold', this)" title="بولد">
+          <div class="tp" style="background:linear-gradient(135deg,#111,#1e1e1e)"></div>
+          <span>بولد</span>
+        </div>
+        <div class="tcard" onclick="setTheme('elegant', this)" title="إيليجانت">
+          <div class="tp" style="background:linear-gradient(135deg,#2d1f3d,#6b3fa0)"></div>
+          <span>إيليجانت</span>
+        </div>
+        <div class="tcard" onclick="setTheme('corporate', this)" title="كوربوريت">
+          <div class="tp" style="background:linear-gradient(180deg,#1a3a5c 45%,#f5f7fa 45%)"></div>
+          <span>كوربوريت</span>
+        </div>
+        <div class="tcard" onclick="setTheme('creative', this)" title="كريتيف">
+          <div class="tp" style="background:linear-gradient(135deg,#ff6b6b,#feca57,#48dbfb)"></div>
+          <span>كريتيف</span>
+        </div>
+      </div>
+
+      <div class="slbl">اللون الرئيسي</div>
+      <div class="color-row">
+        <input type="color" id="color-picker" value="#185FA5" oninput="setColorPicker(this.value)">
+        <div class="color-presets">
+          <div class="cpre active" style="background:#185FA5" onclick="setColor('#185FA5', this)"></div>
+          <div class="cpre" style="background:#534AB7" onclick="setColor('#534AB7', this)"></div>
+          <div class="cpre" style="background:#1D9E75" onclick="setColor('#1D9E75', this)"></div>
+          <div class="cpre" style="background:#D85A30" onclick="setColor('#D85A30', this)"></div>
+          <div class="cpre" style="background:#D4537E" onclick="setColor('#D4537E', this)"></div>
+          <div class="cpre" style="background:#BA7517" onclick="setColor('#BA7517', this)"></div>
+          <div class="cpre" style="background:#6b3fa0" onclick="setColor('#6b3fa0', this)"></div>
+          <div class="cpre" style="background:#1a1a1a" onclick="setColor('#1a1a1a', this)"></div>
+        </div>
+      </div>
+
+      <div class="slbl">الخط</div>
+      <div class="fl">
+        <select id="f-font" onchange="render()">
+          <option value="Georgia,serif">Georgia — كلاسيكي</option>
+          <option value="'Times New Roman',serif">Times New Roman</option>
+          <option value="Arial,sans-serif">Arial — عصري</option>
+          <option value="'Trebuchet MS',sans-serif">Trebuchet MS</option>
+          <option value="Verdana,sans-serif">Verdana</option>
+        </select>
+      </div>
+
+      <div class="slbl">تصدير</div>
+      <button class="export-btn" id="exp-btn" onclick="exportPDF()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        تحميل PDF
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- ═══════════════════════════════════════
+       PREVIEW PANEL
+  ════════════════════════════════════════ -->
+  <div class="preview-panel">
+    <div class="preview-topbar">
+      <div class="live-badge">
+        <span class="live-dot"></span>
+        LIVE PREVIEW
+      </div>
+      <div class="preview-actions">
+        <div class="preview-hint">السيرة تتحدث لحظياً</div>
+      </div>
+    </div>
+
+    <div id="resume-wrap">
+      <div id="resume-inner"></div>
+    </div>
+
+    <div class="preview-footer">A4 · قابل للطباعة</div>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
